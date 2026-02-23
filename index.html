@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do-List</title>
+</head>
+<style>
+    body{
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #beb6b6;
+    }
+    .todo{
+        position: relative;
+        width: 700px;
+        margin: 50px auto;
+        padding: 20px;
+    }
+    .ad{
+        position: relative;
+        background-color: #009688;
+        padding: 20px 30px;
+    }
+    .todo input{
+        width: calc(100% - 60px);
+        border: none;
+        border-radius:4px;
+        padding: 3px 10px;
+        height: 50px;
+        font-size: 20px;
+        background-color: rgba(255,255,255,.4);
+        color: rgb(255, 255, 255);
+    }
+     .todo input:focus{
+        outline: none;
+     }
+    .addtask{
+        position: absolute;
+        background-color: aliceblue;
+        color: black;
+        font-size: 38px;
+        height: 43px;
+        width: 43px;
+            line-height: 39px;
+        border-radius: 50%;
+        text-align: center;
+        /* top: 26px; */
+        right: 11px;
+        cursor: pointer;
+        font-weight: bold;
+        transition:  transform .4s;
+    }
+    .addtask:hover{
+        transform: rotate(90deg);
+    }
+    .task-place{
+        background-color: white;
+        margin:10px 0;
+        padding: 15px;
+
+    }
+    .task-place > span{
+        display: block;
+        background-color: white;
+        padding: 10px;
+    }
+    .task-place > span:not(:last-child){
+        margin-bottom: 10px;
+    }
+    .task-box{
+    font-size: large;
+display: block;
+    margin-bottom:10px ;
+       }
+    .task-box .delete{
+        background-color: #e91e63;
+        padding: 5px;
+        border-radius: 4px;
+        float: right;
+        color: antiquewhite;
+        font-size: 13px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+   .task-stats{
+    overflow: hidden;
+    margin: 10px auto;
+    width: 600px;
+        display: flex;
+    font-size: 12px;
+    background-color: #fffdfd;
+   }
+    .task-stats .tasksw{
+     float: left;
+     width: 50%;   
+     padding: 10px;
+    }
+    .task-stats .tasks-completed{
+        width: 50%;
+        padding: 10px;
+        float: right;   
+        text-align: right;
+    }
+    .tasksw span{
+        background-color: #009860;
+        
+    }
+    .tasks-completed span{
+        
+        background-color: #e91e63;
+    }
+    .tasks-completed span,.tasksw span{
+        padding: 1px 5px;
+        color:#FFF;
+        font-weight: bold;
+        border-radius: 4px;
+        
+    }
+   .task-fin{
+        text-decoration: line-through;
+    }
+</style>
+<body>
+    <div class="todo">
+       <div class="ad">
+        
+           <input id="input" type="text">
+           <span class="addtask">+</span>
+        </div>
+        
+        <div class="task-place">
+            <span class="taskt">No Task To Show</span>
+            <!-- <span class="task-box">
+                Task 1
+                <span>Delete</span> -->
+            </span>
+        </div>
+        <div class="task-stats">
+            <div class="tasksw">Task <span>0</span></div>
+            <div class="tasks-completed">Task Completed<span>0</span></div>
+
+        </div>
+    </div>
+    <script>
+        let inpt= document.getElementById("input")
+        let adding = document.querySelector(".todo span")
+        let taskpalce = document.querySelector(".task-place")
+        let tasksNubbm = document.querySelector(".tasksw span")
+        let taskscompleted = document.querySelector(".tasks-completed span")
+        let tas = document.querySelector(".taskt")
+        window.onload=function(){
+            console.log(true);     
+            inpt.focus()
+        }
+        
+        adding.onclick=function(){
+            if(inpt.value=="")return
+                // console.log( tasksNum.innerHTML);
+                
+            tas.remove();
+            let taskbox = document.createElement("sapn")
+            let deletea = document.createElement("span")
+            deletea.className="delete"
+            deletea.innerHTML='delete'
+            taskbox.className="task-box"
+            taskbox.innerHTML=inpt.value
+            taskbox.appendChild(deletea)
+            taskpalce.appendChild(taskbox)
+            // console.log(inpt.value);
+            inpt.value=''
+            inpt.focus()
+            clac()
+            //    tasksNum.innerHTML=document.querySelectorAll('task-box').length
+            // clac()
+            taskbox.addEventListener("click",function(e){
+                
+                e.target.classList.toggle('task-fin')
+                
+                if(e.target.classList.contains('task-fin')){
+                    clac()
+                }
+                
+            })
+            deletea.addEventListener("click",function(){
+                taskbox.remove()
+                clac()
+            })
+            function clac(){
+                tasksNubbm.innerHTML=document.querySelectorAll('.task-box').length
+                taskscompleted.innerHTML=document.querySelectorAll('.task-fin').length
+            }
+        }
+    
+    </script>
+</body>
+</html>
